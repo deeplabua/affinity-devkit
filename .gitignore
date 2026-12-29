@@ -1,0 +1,34 @@
+# ── Secrets / local config ────────────────────────────────────────────────────
+.env
+*.env
+!.env.example
+.npmrc
+
+# ── Build output / dependencies ───────────────────────────────────────────────
+node_modules/
+dist/
+coverage/
+*.tgz
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── AI assistant / editor scratch files ──────────────────────────────────────
+.claude/
+.cursor/
+.cursorrules
+.aider*
+.windsurfrules
+
+# ── OS / editor junk ─────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/

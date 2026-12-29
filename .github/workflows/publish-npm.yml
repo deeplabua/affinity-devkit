@@ -1,0 +1,41 @@
+# Publishes a `v*` tag to npm with trusted publishing (OIDC): no NPM_TOKEN.
+# On npmjs.com the package's Trusted Publisher must name this repository and
+# this workflow file.
+name: Publish to npm
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@latest
+      - name: Tag matches package.json
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      # The first version is published by hand: npm sets up a trusted publisher only for
+      # a package that exists. Its tag must not fail here.
+      - name: Publish unless npm has this version
+        run: |
+          name=$(node -p 'require("./package.json").name')
+          version=$(node -p 'require("./package.json").version')
+          if npm view "$name@$version" version 2>/dev/null | grep -qx "$version"; then
+            echo "$name@$version is already on npm"
+          else
+            npm publish
+          fi
