@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-29
+
+### Changed
+
+- README and `examples/`: new posters drawn from a prompt, with the prompts.
+
 ## [0.1.0] - 2026-12-29
 
 The first release.

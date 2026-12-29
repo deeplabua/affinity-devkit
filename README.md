@@ -4,16 +4,32 @@
 vector layers in [Affinity by Canva](https://www.affinity.studio/), not a flat picture.
 
 <p align="center">
-  <img src="examples/night-train.jpg" width="49%" alt="Travel poster: a steam train crossing a viaduct under a full moon">
-  <img src="examples/ink-owl.jpg" width="49%" alt="Ink illustration: an owl on a branch in front of the moon">
-</p>
-<p align="center">
-  <img src="examples/ticket.jpg" width="70%" alt="A train ticket screen in a light and a dark theme">
+  <img src="examples/night-train-3d.jpg" width="70%" alt="Travel poster in a glossy 3D toy style: a coral steam train on a violet viaduct under a huge cratered moon">
 </p>
 
-Claude drew all three through this server; nobody retouched them by hand. Every star, feather and
-window is a layer of its own, and the ticket's colours are tokens with a light and a dark value. The
-scenes are in [`examples/`](examples).
+It looks 3D, but it is about 1,300 editable objects, groups included: vector shapes with gradients
+and blurs. The prompt used is below. The folder also had a `CLAUDE.md` that asked Claude to work part
+by part, look at screenshots and take three to five rounds:
+
+> Draw a travel poster in Affinity, 1200 × 1600: a night train crossing a viaduct under a huge moon, as a glossy 3D toy set. Three-quarter view from the front, the carriages curving away into the distance.
+> Everything is round, chunky and smooth, like soft plastic in a studio. One big light from the top left: broad highlights, soft inner shading on the dark side, contact shadows where things touch.
+> The moon is a real sphere with dented craters. The smoke is made of fluffy balls. The boiler shines like enamel, the windows glow.
+> Deep violet night, coral train, cream moon. Title: NIGHT TRAIN, in puffy letters. Keep every part an editable layer.
+
+The same train in other styles, an ink drawing, and an app screen whose colours are tokens with a
+light and a dark value:
+
+<p align="center">
+  <img src="examples/night-train-light.jpg" width="49%" alt="The night train as a cinematic moonlit poster with fog in the forest">
+  <img src="examples/night-train-paper.jpg" width="49%" alt="The night train as layered cut paper, blue and gold">
+</p>
+<p align="center">
+  <img src="examples/ink-owl.jpg" width="49%" alt="Ink illustration: an owl on a branch in front of the moon">
+  <img src="examples/ticket.jpg" width="49%" alt="A train ticket screen in a light and a dark theme">
+</p>
+
+Claude drew all of them through this server. The sheets of the cut-paper poster are textured
+with an image of paper. More prompts and scene files are in [`examples/`](examples).
 
 It works the other way too: Claude reads a design you made (layers, colours, spacing, text) and
 writes code from it, much like the Figma MCP server does for Figma.
@@ -59,8 +75,9 @@ something is.
 
 > Look at the design open in Affinity and write it as a React component.
 
-Expect a few rounds on a drawing: Claude builds it, looks at a screenshot and fixes what is off.
-Work in a new document or a copy while you get to know it.
+For a drawing, say what the material, the light and the palette are, as in the prompt above: a detailed
+prompt gives a much richer picture. Expect a few rounds: Claude builds it, looks at a screenshot and
+fixes what is off. Work in a new document or a copy while you get to know it.
 
 ## Tools
 

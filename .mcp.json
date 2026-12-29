@@ -2,7 +2,7 @@
   "mcpServers": {
     "affinity": {
       "command": "npx",
-      "args": ["-y", "@deeplabua/affinity-devkit@^0.1.0"]
+      "args": ["-y", "@deeplabua/affinity-devkit@^0.1.1"]
     }
   }
 }

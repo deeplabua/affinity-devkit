@@ -1,6 +1,6 @@
 {
   "name": "affinity-devkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Draw and build designs in Affinity by Canva from Claude Code, and read them back as code: editable vector layers, colour tokens with themes, screenshots, export",
   "author": { "name": "Alexander Pervushen" },
   "homepage": "https://github.com/deeplabua/affinity-devkit",
